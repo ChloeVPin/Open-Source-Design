@@ -276,3 +276,41 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .cell:not([data-level='0']) { transition: none; }
 }
+
+/* ------------------------------------------------------------------ credit */
+
+.credit {
+  margin-top: 16px;
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  color: #8b8f99;
+  font: 400 13px/20px ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  white-space: nowrap;
+}
+
+.credit a {
+  padding: 8px 0;
+  color: inherit;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  text-underline-offset: 3px;
+}
+
+.credit a:hover {
+  color: #e8eaed;
+}
+
+.credit a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* In the corner when there is room for it, otherwise under everything else. */
+@media (min-width: 901px) and (min-height: 780px) {
+  .credit {
+    position: fixed;
+    left: 20px;
+    bottom: 8px;
+  }
+}

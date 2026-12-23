@@ -32,7 +32,7 @@ export const FEATURES = [
     colour: GREEN,
     card: `
       <span class="pill pill--above">+$320.00 to Doze</span>
-      ${row({ avatars: avatar('A', '#000'), name: 'Apple', detail: 'Salary · Fri, 9:00 AM', amount: '$3,200.00' })}`,
+      ${row({ avatars: avatar('A', '#000'), name: 'Alder', detail: 'Salary · Fri, 9:00 AM', amount: '$3,200.00' })}`,
   },
   {
     title: 'Round-ups',
@@ -40,7 +40,7 @@ export const FEATURES = [
     colour: '#ec9a26',
     card: `
       <span class="pill pill--corner">+$0.40</span>
-      ${row({ avatars: avatar('<span class="avatar__emoji">☕</span>', '#ec9a26'), name: 'Blue Bottle', detail: 'Coffee · 8:14 AM', amount: '$4.60' })}`,
+      ${row({ avatars: avatar('<span class="avatar__emoji">☕</span>', '#ec9a26'), name: 'Corner Café', detail: 'Coffee · 8:14 AM', amount: '$4.60' })}`,
   },
   {
     title: 'Morning',
@@ -62,7 +62,7 @@ export const FEATURES = [
     colour: '#f13f96',
     card: `
       ${row({
-        avatars: avatar('SJ', '#f2642d') + avatar('SW', '#3a59f7') + avatar('TC', '#f13f96'),
+        avatars: avatar('SJ', '#f2642d') + avatar('MW', '#3a59f7') + avatar('TK', '#f13f96'),
         name: 'Lisbon trip',
         detail: '3 friends, one pot',
         amount: '$1,240',
@@ -74,7 +74,7 @@ export const FEATURES = [
     text: 'Your money, whenever you want it. No lock-ins, no penalties, no “are you sure?” screens.',
     colour: '#3a59f7',
     card: `
-      ${row({ avatars: avatar('SJ', '#f2642d'), name: 'Steve Jobs', detail: '•••• 4821', amount: '$500.00', amountClass: 'is-gain' })}
+      ${row({ avatars: avatar('SJ', '#f2642d'), name: 'Sam Jones', detail: '•••• 4821', amount: '$500.00', amountClass: 'is-gain' })}
       <span class="pill pill--below"><i class="pill__check">${check}</i>Arrived in 4s</span>`,
   },
 ];

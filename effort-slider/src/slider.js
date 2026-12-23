@@ -60,6 +60,9 @@ export class EffortSlider {
 
     this.describe(false);
     this.resize(devicePixelRatio);
+    // Opening on the galaxy, or turning "reduce motion" off while on it, has to set it twinkling.
+    this.calm.addEventListener('change', () => this.wake());
+    if (this.busy()) this.wake();
   }
 
   /* ---------------------------------------------------------------- value */
@@ -84,6 +87,7 @@ export class EffortSlider {
   }
 
   describe(animate) {
+    animate &&= !this.calm.matches;
     const name = LEVELS[this.value];
     this.slider.setAttribute('aria-valuenow', this.value);
     this.slider.setAttribute('aria-valuetext', `${name}: ${HINTS[this.value]}`);
@@ -174,7 +178,7 @@ export class EffortSlider {
   busy() {
     return (
       !this.x.settled ||
-      this.amount > 0 || // the galaxy never sits still
+      (this.amount > 0 && !(this.calm.matches && this.amount === 1)) || // the galaxy never sits still, unless asked to
       Math.abs(this.scale - this.targetScale()) > 0.001 ||
       this.time - this.shakeAt < SHAKE_TIME
     );

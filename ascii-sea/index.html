@@ -21,7 +21,7 @@
     </div>
 
     <header class="topbar">
-      <button class="history" type="button" aria-haspopup="menu" aria-expanded="false">
+      <button class="history" type="button">
         <svg class="history__icon" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
           <path d="M3 3v5h5" />
@@ -63,6 +63,20 @@
         </div>
       </form>
     </main>
+
+    <!-- Not part of the designs: which sea to show, the way back, who designed it, and the code. -->
+    <footer class="foot">
+      <nav class="seas" aria-label="Sea">
+        <a class="js-sea" data-sea="haj" href="?theme=haj">Sharks</a>
+        <a class="js-sea" data-sea="honu" href="?theme=honu">Turtles</a>
+      </nav>
+      <p class="credit">
+        <a href="../">Open-Source-Design</a>
+        <span data-only="haj">after <a href="https://x.com/stackedlol/status/2112257760628986188">@stackedlol</a></span>
+        <span data-only="honu">after <a href="https://x.com/handsher_NGU/status/2114499451918197060">Marko Vineli</a></span>
+        <a href="https://github.com/ChloeVPin/Open-Source-Design/tree/main/ascii-sea">Source</a>
+      </p>
+    </footer>
 
     <script type="module" src="./src/main.js"></script>
   </body>

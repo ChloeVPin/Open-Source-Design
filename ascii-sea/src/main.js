@@ -34,12 +34,22 @@ input.form.addEventListener('submit', (e) => {
   input.style.height = 'auto';
 });
 
-// Press "t" (outside the prompt) to swim to the next theme.
+// The switch at the bottom is two links, which keep any other options in the address.
+const linkTo = (id) => {
+  const next = new URLSearchParams(params);
+  next.set('theme', id);
+  return `?${next}`;
+};
+for (const link of document.querySelectorAll('.js-sea')) {
+  link.href = linkTo(link.dataset.sea);
+  if (link.dataset.sea === theme.id) link.setAttribute('aria-current', 'true');
+}
+
+// Pressing "t" (outside the prompt) goes to the next one too.
 addEventListener('keydown', (e) => {
   if (e.key !== 't' || e.target === input || e.metaKey || e.ctrlKey || e.altKey) return;
   const ids = Object.keys(THEMES);
-  params.set('theme', ids[(ids.indexOf(theme.id) + 1) % ids.length]);
-  location.search = params.toString();
+  location.search = linkTo(ids[(ids.indexOf(theme.id) + 1) % ids.length]);
 });
 
 async function start() {

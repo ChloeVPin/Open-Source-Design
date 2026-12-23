@@ -298,3 +298,41 @@ body {
   height: calc(100% + 96px);
   pointer-events: none;
 }
+
+/* ------------------------------------------------------------------ credit */
+
+.credit {
+  position: fixed;
+  left: 20px;
+  bottom: 8px;
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  color: #8c8c8c;
+  font: 400 13px/20px ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  white-space: nowrap;
+}
+
+.credit a {
+  padding: 8px 0;
+  color: inherit;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  text-underline-offset: 3px;
+}
+
+.credit a:hover {
+  color: #ededed;
+}
+
+.credit a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+@media (max-width: 700px) {
+  .credit {
+    right: 20px;
+    justify-content: center;
+  }
+}

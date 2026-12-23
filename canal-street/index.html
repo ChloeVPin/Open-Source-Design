@@ -11,7 +11,9 @@
   </head>
   <body>
     <main class="card js-card">
-      <svg class="scene js-scene" viewBox="0 0 1804 902" role="img" aria-label="A canal-side street of old Japanese shops, drawn in line, passing from day to night"></svg>
+      <div class="street">
+        <svg class="scene js-scene" viewBox="0 0 1804 902" role="img" lang="en" aria-label="A canal-side street of old Japanese shops, drawn in line, passing from day to night"></svg>
+      </div>
       <p class="clock"><span class="clock__time js-time">07:15</span><span class="clock__period js-period">朝</span></p>
     </main>
 
@@ -28,6 +30,14 @@
       </div>
       <button class="timeline__button timeline__now js-now" type="button" aria-pressed="false" title="Follow the real time">今</button>
     </div>
+
+    <!-- Not part of the design: the way back, who designed it, and the code. -->
+    <footer class="credit" lang="en">
+      <a href="../">Open-Source-Design</a>
+      <span>after <a href="https://x.com/dhruvtwt_/status/2119845363058426066">Dhruv</a></span>
+      <a href="https://github.com/ChloeVPin/Open-Source-Design/tree/main/canal-street">Source</a>
+    </footer>
+
     <script type="module" src="./src/main.js"></script>
   </body>
 </html>

@@ -30,10 +30,10 @@ export class Timeline {
       if (event.button !== 0) return;
       this.track.setPointerCapture(event.pointerId);
       this.dragging = true;
-      actions.seek(this.hourAt(event.clientX));
+      this.seek(this.hourAt(event.clientX));
     });
     this.track.addEventListener('pointermove', (event) => {
-      if (this.dragging) actions.seek(this.hourAt(event.clientX));
+      if (this.dragging) this.seek(this.hourAt(event.clientX));
     });
     const release = () => (this.dragging = false);
     this.track.addEventListener('pointerup', release);
@@ -44,13 +44,13 @@ export class Timeline {
       const moves = { ArrowRight: step, ArrowUp: step, ArrowLeft: -step, ArrowDown: -step, PageUp: 1, PageDown: -1 };
       if (event.key in moves) {
         event.preventDefault();
-        actions.seek(this.hour + moves[event.key]);
+        this.seek(this.hour + moves[event.key]);
       } else if (event.key === 'Home') {
         event.preventDefault();
-        actions.seek(0);
+        this.seek(0);
       } else if (event.key === 'End') {
         event.preventDefault();
-        actions.seek(23.75);
+        this.seek(23.75);
       }
     });
 
@@ -60,6 +60,12 @@ export class Timeline {
       event.preventDefault();
       actions.toggle();
     });
+  }
+
+  /** Take the new hour at once, so two quick key presses count as two even if no frame is drawn between them. */
+  seek(hour) {
+    this.hour = ((hour % DAY) + DAY) % DAY;
+    this.actions.seek(this.hour);
   }
 
   hourAt(clientX) {

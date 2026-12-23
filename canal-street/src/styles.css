@@ -55,10 +55,34 @@ body {
   container-type: inline-size;
 }
 
+.street {
+  height: 100%;
+}
+
 .scene {
   display: block;
   width: 100%;
   height: 100%;
+}
+
+/* On a phone the whole street would be two fingers high. Show a taller piece
+   of it instead, and let it be swiped along. */
+@media (max-width: 700px) and (orientation: portrait) {
+  .card {
+    aspect-ratio: 4 / 5;
+    border-radius: 10px;
+  }
+
+  .street {
+    overflow: auto hidden;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+
+  .scene {
+    width: auto;
+    aspect-ratio: 2 / 1;
+  }
 }
 
 /* ------------------------------------------------------------------- clock */
@@ -87,6 +111,26 @@ body {
 .clock__period {
   font-size: 0.72cqw;
   font-weight: 500;
+}
+
+/* The clock scales with the picture, but no smaller than can be read. */
+@container (max-width: 1279px) {
+  .clock__time,
+  .clock__period {
+    font-size: 11px;
+  }
+}
+
+@container (max-width: 700px) {
+  .clock {
+    left: 14px;
+    top: 14px;
+    gap: 7px;
+  }
+
+  .clock__time {
+    font-size: 13px;
+  }
 }
 
 /* -------------------------------------------------------------------- line */
@@ -635,4 +679,45 @@ body {
   outline: 1.5px solid #45423d;
   outline-offset: 3px;
   border-radius: 13px;
+}
+
+/* ------------------------------------------------------------------ credit */
+
+.credit {
+  position: fixed;
+  left: 20px;
+  bottom: calc(max(10px, 2.6vh) - 5px); /* level with the timeline */
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  color: #6a6358;
+  font: 400 13px/20px ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  white-space: nowrap;
+}
+
+.credit a {
+  padding: 8px 0;
+  color: inherit;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  text-underline-offset: 3px;
+}
+
+.credit a:hover {
+  color: #2b2a27;
+}
+
+.credit a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Where the timeline would run into it, the line goes above the picture. */
+@media (max-width: 1200px) {
+  .credit {
+    top: max(0px, 4.1vh - 18px); /* halfway up the least room there is above the card */
+    right: 20px;
+    bottom: auto;
+    justify-content: center;
+  }
 }

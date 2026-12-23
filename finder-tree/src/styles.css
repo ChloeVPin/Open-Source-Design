@@ -39,14 +39,18 @@ svg {
 
 .stage {
   height: 100%;
-  display: grid;
-  place-items: center;
+  /* Flex, not grid: a window wider than the screen, before it is scaled to fit,
+     has to stay centred on it. */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden; /* or phones make the page as wide as the unscaled window */
 }
 
 /* ------------------------------------------------------------------ window */
 
 .window {
-  width: 891px;
+  width: var(--view-w, 891px);
   flex: none;
   scale: var(--fit);
   border-radius: 10px;
@@ -131,8 +135,19 @@ svg {
 
 .content {
   position: relative;
-  height: 561px;
+  height: var(--view-h, 561px);
   overflow: hidden;
+  overflow: clip; /* so tabbing to an item cannot scroll it; main.js moves the view instead */
+}
+
+/* On a small screen the window shows part of the tree, and drags. */
+.is-compact .content {
+  touch-action: pinch-zoom;
+  cursor: grab;
+}
+
+.is-compact .content:active {
+  cursor: grabbing;
 }
 
 /* The branch is drawn small and scaled up 3×, so every art pixel is a hard square. */
@@ -206,6 +221,13 @@ svg {
   transform-origin: 50% var(--half-h);
 }
 
+/* A finger needs more than the icon and its name to aim at. */
+.is-compact .item::before {
+  content: '';
+  position: absolute;
+  inset: -12px;
+}
+
 .item:focus-visible {
   outline: 2px solid #111;
   outline-offset: 6px;
@@ -268,5 +290,43 @@ svg {
 @media (prefers-reduced-motion: reduce) {
   .item {
     transition: none;
+  }
+}
+
+/* ------------------------------------------------------------------ credit */
+
+.credit {
+  position: fixed;
+  left: 20px;
+  bottom: 8px;
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  color: #6b6b6b;
+  font: 400 13px/20px ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  white-space: nowrap;
+}
+
+.credit a {
+  padding: 8px 0;
+  color: inherit;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  text-underline-offset: 3px;
+}
+
+.credit a:hover {
+  color: #1c1c1c;
+}
+
+.credit a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+@media (max-width: 700px) {
+  .credit {
+    right: 20px;
+    justify-content: center;
   }
 }

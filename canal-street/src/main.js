@@ -159,17 +159,21 @@ function render(seconds, dt = 0) {
 const timeline = new Timeline(document.querySelector('.js-timeline'), {
   /** Dragging the thumb sets the hour directly. */
   seek(hour) {
-    clock.hour = ((hour % 24) + 24) % 24;
+    clock.hour = hour;
     clock.real = false;
+    redraw();
   },
   toggle() {
     clock.playing = !clock.playing;
     clock.real = false;
+    redraw();
   },
   /** Jump to the real time of day and keep following it. */
   now() {
     clock.real = true;
     clock.playing = false;
+    clock.hour = realHour();
+    redraw();
   },
 });
 
@@ -178,6 +182,7 @@ const timeline = new Timeline(document.querySelector('.js-timeline'), {
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const began = performance.now();
 let last = began;
+let next = 0; // the frame, or the once-a-second tick, that is due
 
 function advance(dt) {
   if (clock.real) clock.hour = realHour();
@@ -189,21 +194,40 @@ function frame(now) {
   last = now;
   advance(dt);
   render((now - began) / 1000, dt);
-  requestAnimationFrame(frame);
+  next = requestAnimationFrame(frame);
+}
+
+// With "reduce motion" on, the clock still runs but nothing walks or drifts:
+// the scene is redrawn once a second with the street held still. The two
+// seconds are enough for anything easing to a new state, like the birds
+// leaving the wire at dusk, to be there already.
+const still = () => render(frozenAt ?? 0, 2);
+
+/** Show a change made on the timeline now rather than at the next tick. Otherwise the next frame does it. */
+function redraw() {
+  if (calm.matches || frozenAt !== null) still();
+}
+
+function run() {
+  cancelAnimationFrame(next);
+  clearInterval(next);
+  if (calm.matches) {
+    still();
+    next = setInterval(() => {
+      advance(1);
+      still();
+    }, 1000);
+  } else {
+    last = performance.now();
+    next = requestAnimationFrame(frame);
+  }
 }
 
 if (frozenAt !== null) {
   render(frozenAt, 0);
-} else if (calm.matches) {
-  // With "reduce motion" on, the clock still runs but nothing walks or drifts:
-  // the scene is redrawn once a second with the street held still.
-  render(0, 0);
-  setInterval(() => {
-    advance(1);
-    render(0, 0);
-  }, 1000);
 } else {
-  requestAnimationFrame(frame);
+  calm.addEventListener('change', run);
+  run();
 }
 
 // Handy in the console: scene.clock.hour = 21, scene.render(12).

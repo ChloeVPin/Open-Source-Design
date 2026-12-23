@@ -228,7 +228,7 @@ button {
     0 10px 28px rgb(0 0 0 / 0.12);
   /* Every figure takes the same width, so amounts line up and do not jiggle. */
   font-variant-numeric: tabular-nums;
-  transform: translate(-50%, -50%);
+  translate: -50% -50%; /* not a transform: that would shrink with the scale below, and miss the centre */
   transition: width var(--move), height var(--move);
 }
 
@@ -437,5 +437,44 @@ button {
 
   .features__bar {
     display: none;
+  }
+}
+
+/* ------------------------------------------------------------------ credit */
+
+.credit {
+  justify-content: center;
+  margin-top: 32px;
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  color: #6e6e6e;
+  font: 400 13px/20px ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  white-space: nowrap;
+}
+
+.credit a {
+  padding: 8px 0;
+  color: inherit;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  text-underline-offset: 3px;
+}
+
+.credit a:hover {
+  color: #0a0a0a;
+}
+
+.credit a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* In the corner when there is room for it, otherwise under everything else. */
+@media (min-width: 901px) and (min-height: 860px) {
+  .credit {
+    position: fixed;
+    left: 20px;
+    bottom: 8px;
   }
 }
