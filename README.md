@@ -1,6 +1,6 @@
 <img src="icon.svg" alt="" width="64">
 
-# Open-Source-Design
+# Open Source Design
 
 Remakes of interface designs I like, rebuilt from scratch with credit to the original designers.
 
