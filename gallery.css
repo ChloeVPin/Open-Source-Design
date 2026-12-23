@@ -1,0 +1,196 @@
+/* The gallery. Two sizes of type, two greys, no script: the pictures do the talking. */
+
+@font-face {
+  font-family: Allo;
+  src: url('fonts/allo.woff2') format('woff2');
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light dark;
+  --ground: #edecea;
+  --ink: #161616;
+  --quiet: #5f5f5f;
+  --edge: 24px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #2b2b2d;
+    --ink: #f0f0f0;
+    --quiet: #ababab;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  max-width: 2400px; /* the width of the street picture */
+  margin: 0 auto;
+  background: var(--ground);
+  color: var(--quiet);
+  font: 16px/24px Allo, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+  font: inherit;
+}
+
+h1,
+h2 {
+  color: var(--ink);
+}
+
+a {
+  color: inherit;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--ink);
+  text-decoration-color: currentColor;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* ------------------------------------------------------------------ header */
+
+header {
+  padding: 20px var(--edge) 44px;
+  font-size: 28px;
+  line-height: 36px;
+  letter-spacing: -0.015em;
+}
+
+header p {
+  max-width: 24em;
+  text-wrap: pretty;
+}
+
+/* ------------------------------------------------------------------ pieces */
+
+main {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px var(--edge);
+  padding: 0 var(--edge);
+}
+
+article {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.4em;
+  align-content: start;
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+picture {
+  display: contents;
+}
+
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 12px;
+}
+
+/* The street runs the whole width of the page. */
+.wide img {
+  width: calc(100% + var(--edge) * 2);
+  max-width: none;
+  margin-inline: calc(var(--edge) * -1);
+}
+
+h2 a {
+  text-decoration-color: transparent;
+}
+
+/* The picture is part of the name's link, so each piece is one stop, not two. */
+h2 a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+article p {
+  position: relative;
+  z-index: 1;
+  text-wrap: balance;
+}
+
+h2 a:focus-visible {
+  outline: 0;
+  text-decoration-color: currentColor;
+}
+
+article:has(h2 a:focus-visible) img {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.wide:has(h2 a:focus-visible) img {
+  outline-offset: -6px;
+}
+
+/* ------------------------------------------------------------------ footer */
+
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px var(--edge);
+  padding: 120px var(--edge) 20px;
+}
+
+footer p {
+  text-wrap: pretty;
+}
+
+/* ------------------------------------------------------------------ phones */
+
+@media (max-width: 700px) {
+  :root {
+    --edge: 16px;
+  }
+
+  header {
+    padding: 14px var(--edge) 32px;
+    font-size: 24px;
+    line-height: 31px;
+  }
+
+  main {
+    grid-template-columns: 1fr;
+    row-gap: 40px;
+  }
+
+  /* Closer in, on the tea house and its parasol. */
+  .wide img {
+    aspect-ratio: 5 / 4;
+    object-fit: cover;
+    object-position: 62% 50%;
+  }
+
+  footer {
+    padding-top: 72px;
+  }
+}
