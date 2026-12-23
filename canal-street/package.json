@@ -5,7 +5,6 @@
   "type": "module",
   "description": "A canal-side street of old Japanese shops in line art, living through a day and a night.",
   "scripts": {
-    "dev": "bun ./index.html",
-    "build": "bun build ./index.html --outdir=dist --minify"
+    "dev": "bun ./index.html"
   }
 }

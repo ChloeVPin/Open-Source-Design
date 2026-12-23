@@ -5,7 +5,6 @@
   "type": "module",
   "description": "A chat prompt floating over a sea of animals drawn as character tiles.",
   "scripts": {
-    "dev": "bun ./index.html",
-    "build": "bun build ./index.html --outdir=dist --minify"
+    "dev": "bun ./index.html"
   }
 }
